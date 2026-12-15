@@ -1227,7 +1227,7 @@ const ANNOUNCEMENTS = [
 // Gifts, keyed by the December day they hide behind (1–24). To move a gift to
 // another day, change its number here; the day it leaves keeps its poem.
 const GIFTS = {
- 16: {label:"Shopping with me", reveal:"A shopping date together: your choice of one — the Coat, the Zara Outfit, the Dress, or the Dfyne Set. €150 in total.", amount:150, riddle:"A day unboxed, a promise shared. Four shadows wait at the threshold, and only one may cross: one that keeps winter on the rack — two empty sleeves, a spine unboned, eyes sewn shut to keep her warm; one cut in Madrid; one that silences a room; one born for sweat and matched head to toe. I hold no gold, yet I walk every aisle until she chooses. What am I?"}
+ 16: {label:"Shopping with me", reveal:"A shopping date together. Your choice of one: the Coat, the Zara Outfit, the Dress, or the Dfyne Set.", amount:150, riddle:"A day unboxed, a promise shared. Four shadows wait at the threshold, and only one may cross: one that keeps winter on the rack. Two empty sleeves, a spine unboned, eyes sewn shut to keep her warm; one cut in Madrid; one that silences a room; one born for sweat and matched head to toe. I hold no gold, yet I walk every aisle until she chooses. What am I?"}
 };
 const GOAL = Object.values(GIFTS).reduce((s,g)=>s+g.amount,0); // kept hidden until the globe fills
 const ADVENT_DAYS = [
