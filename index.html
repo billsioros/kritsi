@@ -1955,9 +1955,60 @@ function snowDraw(q){if(!flakeSpr)return;const s=q.size,age=(1-q.life)/q.d,out=M
 const jingle=new Audio("https://raw.githubusercontent.com/billsioros/chritsi-advent-calendar/master/assets/sounds/christmas-sleigh-bells-jingling.mp3");
 jingle.preload="auto";
 function playJingle(){try{jingle.currentTime=0;const p=jingle.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
-// gift doors play a short clip from the Harry Potter Holiday playlist, then fade out
-const giftSong=new Audio("assets/sounds/harrys-wondrous-world.mp3");giftSong.preload="auto";let giftFade,giftStart;
-function playGiftSong(){try{clearInterval(giftFade);clearTimeout(giftStart);giftSong.pause();giftSong.currentTime=0;giftSong.volume=1;const p=giftSong.play();if(p&&p.catch)p.catch(()=>{});giftStart=setTimeout(()=>{const t0=performance.now(),v0=giftSong.volume;giftFade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/1500);giftSong.volume=Math.max(0,v0*(1-k));if(k>=1){clearInterval(giftFade);giftSong.pause()}},50)},5000)}catch(e){}}
+// gift doors: Trelawney speaks first, then the Harry Potter Holiday clip fades in and out
+const trelSfx=new Audio("assets/sounds/Sybill Trelawney.mp3");trelSfx.preload="auto";
+const giftSong=new Audio("assets/sounds/harrys-wondrous-world.mp3");giftSong.preload="auto";
+let giftFade,giftStart,trelFade,trelStart,trelFb,giftTok=0;
+function playGiftSong(){
+ try{
+  const tok=++giftTok,XF=1.6;
+  clearInterval(giftFade);clearTimeout(giftStart);clearInterval(trelFade);clearTimeout(trelStart);clearTimeout(trelFb);
+  giftSong.pause();giftSong.currentTime=0;giftSong.volume=0;
+  trelSfx.pause();trelSfx.currentTime=0;trelSfx.volume=1;
+  const fade=()=>{ // fade the music out after 5 seconds of full play
+   if(tok!==giftTok)return;
+   const t1=performance.now(),v0=giftSong.volume;
+   giftFade=setInterval(()=>{
+    if(tok!==giftTok){clearInterval(giftFade);return}
+    const k=Math.min(1,(performance.now()-t1)/1500);
+    giftSong.volume=Math.max(0,v0*(1-k));
+    if(k>=1){clearInterval(giftFade);giftSong.pause()}
+   },50);
+  };
+  const startMusic=()=>{ // fade the music in under the end of Trelawney's line
+   if(tok!==giftTok||giftStart)return;
+   clearTimeout(trelStart);clearTimeout(trelFb);
+   giftSong.currentTime=0;giftSong.volume=0;
+   const p=giftSong.play();if(p&&p.catch)p.catch(()=>{});
+   const t0=performance.now();
+   giftFade=setInterval(()=>{
+    if(tok!==giftTok){clearInterval(giftFade);return}
+    const k=Math.min(1,(performance.now()-t0)/(XF*1000));
+    giftSong.volume=Math.max(0,Math.min(1,k));
+    if(k>=1)clearInterval(giftFade);
+   },50);
+   giftStart=setTimeout(fade,5000);
+  };
+  const arm=()=>{
+   if(tok!==giftTok||giftStart)return;
+   const d=trelSfx.duration;
+   trelStart=setTimeout(()=>{
+    if(tok!==giftTok)return;
+    const t0=performance.now();
+    trelFade=setInterval(()=>{
+     if(tok!==giftTok){clearInterval(trelFade);return}
+     const k=Math.min(1,(performance.now()-t0)/(XF*1000));
+     trelSfx.volume=Math.max(0,1-k);
+     if(k>=1){clearInterval(trelFade);trelSfx.pause()}
+    },50);
+    startMusic();
+   },Math.max(0,(d-XF)*1000));
+  };
+  if(isFinite(trelSfx.duration)&&trelSfx.duration>0)arm();else trelSfx.addEventListener("loadedmetadata",arm,{once:true});
+  const p=trelSfx.play();if(p&&p.catch)p.catch(()=>{});
+  trelFb=setTimeout(startMusic,8000); // if the clip duration never loads, start the music anyway
+ }catch(e){}
+}
 // sleigh + parallax
 const sl=$("sleigh"),mt=$("mt"),vil=$("vil");let sx=-300,sy=0,lastX=-300,mx=0,my=0,tx=0,ty=0;
 const CT=19;
