@@ -1619,10 +1619,10 @@ ADVENT_DAYS.forEach((d,i)=>{const n=i+1,b=document.createElement("button");b.cla
    ?`<span class="poem-text"><strong class="poem-title">${d.poem.title}</strong><span class="poem-author">${d.poem.author}</span><span class="poem-line">${d.poem.line}</span></span>${poemLink}`
    :"");
  b.innerHTML='<div class="inner"><div class="face front p'+(i%4)+'" style="--c:'+pal[(i*3)%pal.length]+'"><b>'+n+'</b></div><div class="face back'+(gift?" gift":(poemLink?" has-link":""))+'">'+backContent+'</div></div>';
- b.addEventListener("click",e=>{if(e.target.closest('.poem-link'))return;if(e.target.closest('.riddle-btn')){showRiddle(n);return}openDoor(n,b)});
- const rb=b.querySelector(".riddle-btn");if(rb)rb.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();showRiddle(n)}});
+ b.addEventListener("click",e=>{if(e.target.closest('.poem-link'))return;if(e.target.closest('.riddle-btn')){if(!giftBusy)showRiddle(n);return}openDoor(n,b)});
+ const rb=b.querySelector(".riddle-btn");if(rb)rb.addEventListener("keydown",e=>{if(!giftBusy&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();showRiddle(n)}});
  grid.appendChild(b)});
-const doors=[...grid.children],isOpen=n=>preview||opened.includes(n),lockedTaps={};const pendingGift=new Set();
+const doors=[...grid.children],isOpen=n=>preview||opened.includes(n),lockedTaps={};const pendingGift=new Set();let giftBusy=false;
 function paint(){const t=today();doors.forEach(b=>{const n=+b.dataset.n;b.classList.toggle("open",isOpen(n));b.classList.toggle("lock",!preview&&n>t&&!isOpen(n));b.classList.toggle("today",n===t)});
  $("calSub").innerHTML=preview?'Preview mode: every door is open, including <button type="button" class="secret" aria-label="Turn off preview mode">today</button>.':(t>=1&&t<=24?'Today is door '+t+'. Every door up to <button type="button" class="secret" aria-label="Toggle preview mode">today</button> is waiting for you.':"Each door opens on its date in December.");
  const f=Object.keys(GIFTS).filter(n=>isOpen(+n)).length;$("found").textContent=f?"Gifts found: "+f:"No gifts found yet"}
@@ -1632,6 +1632,7 @@ function animMoney(){const to=budget(),from=shown,t0=performance.now();
  (function f(t){const k=Math.min(1,(t-t0)/1200),v=from+(to-from)*(1-Math.pow(1-k,3));setLevel(v);if(k<1)requestAnimationFrame(f);else{shown=to;if(to>=GOAL){$("win").classList.add("on");$("msg").textContent="€"+GOAL+" in total. Every gift is yours.";if(from<GOAL)burst(innerWidth/2,innerHeight/3,140,true)}else{$("win").classList.remove("on");$("msg").textContent="Some doors hide a gift. Keep opening to fill the globe."}}})(t0)}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2400)}
 function openDoor(n,b){
+ if(giftBusy)return;
  if(b.classList.contains("open")){b.classList.remove("open");if(isOpen(n))setTimeout(()=>b.classList.add("open"),1200);return}
  if(!preview&&n>today()){
   b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
@@ -1643,11 +1644,13 @@ function openDoor(n,b){
  const r=b.getBoundingClientRect(),g=GIFTS[n],bx=r.left+r.width/2,by=r.top+r.height/2;
  if(g){
   if(pendingGift.has(n))return;
-  pendingGift.add(n);
+  pendingGift.add(n);giftBusy=true;
   playGiftSong(()=>{ // flip the card and show the prophecy only after Trelawney finishes
    pendingGift.delete(n);
    if(preview){b.classList.add("open");paint();animMoney()}else{opened.push(n);save();paint();animMoney()}
-   setTimeout(()=>showRiddle(n),900);
+   let shown=false;const done=()=>{if(shown)return;shown=true;giftBusy=false};
+   setTimeout(()=>{showRiddle(n);done()},900);
+   setTimeout(done,2500); // safety: never leave the board locked
    burst(bx,by,140,true);
   });
   return;
@@ -1967,17 +1970,17 @@ function playJingle(){try{jingle.currentTime=0;const p=jingle.play();if(p&&p.cat
 // gift doors: Trelawney speaks first, then the card flips, the music plays and fades out
 const trelSfx=new Audio("assets/sounds/sybill-trelawney.mp3");trelSfx.preload="auto";
 const giftSong=new Audio("assets/sounds/harrys-wondrous-world.mp3");giftSong.preload="auto";
-let giftFade=0,giftStart=0,trelFb=0,giftTok=0,giftDone=null;
+let giftFade=0,giftStart=0,trelFb=0,trelWatch=0,giftTok=0,giftDone=null;
 function playGiftSong(onDone){
  try{
   if(giftDone){const f=giftDone;giftDone=null;try{f()}catch(e){}}
   const tok=++giftTok,XF=1.6;
-  clearInterval(giftFade);clearTimeout(giftStart);clearTimeout(trelFb);
-  giftFade=0;giftStart=0;trelFb=0;
+  clearInterval(giftFade);clearTimeout(giftStart);clearTimeout(trelFb);clearInterval(trelWatch);
+  giftFade=0;giftStart=0;trelFb=0;trelWatch=0;
   giftSong.pause();giftSong.currentTime=0;giftSong.volume=0;
   trelSfx.onended=null;trelSfx.onerror=null;
   trelSfx.pause();trelSfx.currentTime=0;trelSfx.volume=1;
-  let finished=false,musicStarted=false,flipped=false;
+  let finished=false,musicStarted=false;
   const fade=()=>{ // fade the music out after 5 seconds of full play
    if(tok!==giftTok)return;
    const t1=performance.now(),v0=giftSong.volume;
@@ -2004,23 +2007,36 @@ function playGiftSong(onDone){
   };
   const reveal=()=>{ // flip the card and show the prophecy once Trelawney is done
    if(finished||tok!==giftTok)return;
-   finished=true;giftDone=null;
+   finished=true;giftDone=null;clearInterval(trelWatch);trelWatch=0;clearTimeout(trelFb);trelFb=0;
    if(onDone){try{onDone()}catch(e){}}
   };
-  const endTrel=()=>{
+  const endTrel=()=>{ // only when the clip has actually played to its end
    if(tok!==giftTok||finished)return;
-   clearTimeout(trelFb);trelFb=0;
+   if(!trelSfx.ended&&!trelSfx.paused)return;
+   startMusic();
+   reveal();
+  };
+  const failed=()=>{ // clip cannot play at all: do not leave the card stuck
+   if(tok!==giftTok||finished)return;
    startMusic();
    reveal();
   };
   giftDone=reveal;
   trelSfx.onended=endTrel;
-  trelSfx.onerror=endTrel;
+  trelSfx.onerror=failed;
   const p=trelSfx.play();
-  if(p&&p.catch)p.catch(()=>{startMusic();reveal()});
-  // safety: if the clip never starts, reveal the card and start the music anyway
-  const d=(isFinite(trelSfx.duration)&&trelSfx.duration>0)?trelSfx.duration:6;
-  trelFb=setTimeout(endTrel,d*1000+1500);
+  if(p&&p.catch)p.catch(failed);
+  // poll as a backup: the card flips only once the clip's end is reached
+  trelWatch=setInterval(()=>{
+   if(tok!==giftTok||finished)return;
+   const d=trelSfx.duration;
+   if(trelSfx.ended||(isFinite(d)&&d>0&&trelSfx.currentTime>=d-0.05&&!trelSfx.paused)){startMusic();reveal()}
+  },100);
+  // safety only for a clip that never loads: reveal well after any normal length
+  trelFb=setTimeout(()=>{
+   if(tok!==giftTok||finished)return;
+   if(trelSfx.readyState<1||!isFinite(trelSfx.duration)||trelSfx.duration<=0){startMusic();reveal()}
+  },12000);
  }catch(e){}
 }
 // sleigh + parallax
