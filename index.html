@@ -1994,7 +1994,7 @@ function playGiftSong(onDone){
   const startMusic=()=>{ // fade the music in from the start
    if(tok!==giftTok||musicStarted)return;
    musicStarted=true;
-   giftSong.pause();giftSong.currentTime=0;giftSong.volume=0;
+   giftSong.pause();giftSong.currentTime=3;giftSong.volume=0;
    const p=giftSong.play();if(p&&p.catch)p.catch(()=>{});
    const t0=performance.now();
    giftFade=setInterval(()=>{
