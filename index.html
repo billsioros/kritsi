@@ -1227,8 +1227,8 @@ const ANNOUNCEMENTS = [
 // Gifts, keyed by the December day they hide behind (1–24). To move a gift to
 // another day, change its number here; the day it leaves keeps its poem.
 const GIFTS = {
- 16: {label:"Coat", amount:130, riddle:"Every winter I stand between you and the wind, with no spell and no wand. I have two arms but never hold you, a back but never turn it, and buttons that ask to be closed. In a castle of stone I would have been a cloak; on you, I am the warmest way to walk out the door. What am I?"},
- 24: {label:"Zara Outfit, Dress, Dfyne set", reveal:"Your choice of one: the Zara Outfit, the Dress, or the Dfyne set.", amount:90, riddle:"Three things wait behind one door, but only one can leave with you. One comes from a Spanish rack as a whole look rather than a single piece. One makes a room go quiet when you walk in. One is only meant to be worn when you're about to sweat, and it matches from top to bottom. Which will you choose?"}
+ 16: {label:"Coat", amount:130, riddle:"I ask for no wand, yet I stand between a body and the cold. I have two empty sleeves that long for arms, a spine without bone, and a row of eyes that only open to stay shut. I am made to be worn, never to be seen alone. When winter comes, I will walk beside her. What am I?"},
+ 24: {label:"Zara Outfit, Dress, Dfyne set", reveal:"Your choice of one: the Zara Outfit, the Dress, or the Dfyne set.", amount:90, riddle:"Three shadows wait behind one door, yet only one may follow you home. One was cut on a Spanish rack, a whole manner of dress and not one thread alone. One enters a room before you do and makes it fall silent. One is born for sweat, and answers to another piece that matches it from top to bottom. Which shadow will you choose?"}
 };
 const GOAL = Object.values(GIFTS).reduce((s,g)=>s+g.amount,0); // kept hidden until the globe fills
 const ADVENT_DAYS = [
