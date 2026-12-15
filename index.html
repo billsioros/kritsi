@@ -1964,19 +1964,20 @@ function snowDraw(q){if(!flakeSpr)return;const s=q.size,age=(1-q.life)/q.d,out=M
 const jingle=new Audio("https://raw.githubusercontent.com/billsioros/chritsi-advent-calendar/master/assets/sounds/christmas-sleigh-bells-jingling.mp3");
 jingle.preload="auto";
 function playJingle(){try{jingle.currentTime=0;const p=jingle.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
-// gift doors: Trelawney speaks first, then the Harry Potter Holiday clip fades in and out
+// gift doors: Trelawney speaks first, then the card flips, the music plays and fades out
 const trelSfx=new Audio("assets/sounds/sybill-trelawney.mp3");trelSfx.preload="auto";
 const giftSong=new Audio("assets/sounds/harrys-wondrous-world.mp3");giftSong.preload="auto";
-let giftFade,giftStart,trelFade,trelStart,trelFb,giftTok=0,giftDone=null;
+let giftFade=0,giftStart=0,trelFb=0,giftTok=0,giftDone=null;
 function playGiftSong(onDone){
  try{
   if(giftDone){const f=giftDone;giftDone=null;try{f()}catch(e){}}
   const tok=++giftTok,XF=1.6;
-  clearInterval(giftFade);clearTimeout(giftStart);clearInterval(trelFade);clearTimeout(trelStart);clearTimeout(trelFb);
+  clearInterval(giftFade);clearTimeout(giftStart);clearTimeout(trelFb);
+  giftFade=0;giftStart=0;trelFb=0;
   giftSong.pause();giftSong.currentTime=0;giftSong.volume=0;
+  trelSfx.onended=null;trelSfx.onerror=null;
   trelSfx.pause();trelSfx.currentTime=0;trelSfx.volume=1;
-  let finished=false;
-  const reveal=()=>{if(finished||tok!==giftTok)return;finished=true;giftDone=null;if(onDone){try{onDone()}catch(e){}}};
+  let finished=false,musicStarted=false,flipped=false;
   const fade=()=>{ // fade the music out after 5 seconds of full play
    if(tok!==giftTok)return;
    const t1=performance.now(),v0=giftSong.volume;
@@ -1984,51 +1985,42 @@ function playGiftSong(onDone){
     if(tok!==giftTok){clearInterval(giftFade);return}
     const k=Math.min(1,(performance.now()-t1)/1500);
     giftSong.volume=Math.max(0,v0*(1-k));
-    if(k>=1){clearInterval(giftFade);giftSong.pause()}
+    if(k>=1){clearInterval(giftFade);giftFade=0;giftSong.pause()}
    },50);
   };
-  const startMusic=()=>{ // fade the music in under the end of Trelawney's line
-   if(tok!==giftTok||giftStart)return;
-   clearTimeout(trelStart);clearTimeout(trelFb);
-   giftSong.currentTime=0;giftSong.volume=0;
+  const startMusic=()=>{ // fade the music in from the start
+   if(tok!==giftTok||musicStarted)return;
+   musicStarted=true;
+   giftSong.pause();giftSong.currentTime=0;giftSong.volume=0;
    const p=giftSong.play();if(p&&p.catch)p.catch(()=>{});
    const t0=performance.now();
    giftFade=setInterval(()=>{
     if(tok!==giftTok){clearInterval(giftFade);return}
     const k=Math.min(1,(performance.now()-t0)/(XF*1000));
     giftSong.volume=Math.max(0,Math.min(1,k));
-    if(k>=1)clearInterval(giftFade);
+    if(k>=1){clearInterval(giftFade);giftFade=0}
    },50);
    giftStart=setTimeout(fade,5000);
   };
-  const arm=()=>{ // fade Trelawney out and music in over the last XF seconds
-   if(tok!==giftTok||giftStart)return;
-   const d=trelSfx.duration;
-   trelStart=setTimeout(()=>{
-    if(tok!==giftTok)return;
-    const t0=performance.now();
-    trelFade=setInterval(()=>{
-     if(tok!==giftTok){clearInterval(trelFade);return}
-     const k=Math.min(1,(performance.now()-t0)/(XF*1000));
-     trelSfx.volume=Math.max(0,1-k);
-     if(k>=1)clearInterval(trelFade);
-    },50);
-    startMusic();
-   },Math.max(0,(d-XF)*1000));
+  const reveal=()=>{ // flip the card and show the prophecy once Trelawney is done
+   if(finished||tok!==giftTok)return;
+   finished=true;giftDone=null;
+   if(onDone){try{onDone()}catch(e){}}
+  };
+  const endTrel=()=>{
+   if(tok!==giftTok||finished)return;
+   clearTimeout(trelFb);trelFb=0;
+   startMusic();
+   reveal();
   };
   giftDone=reveal;
-  trelSfx.onended=()=>{startMusic();reveal()};
-  trelSfx.onerror=()=>{startMusic();reveal()};
-  if(isFinite(trelSfx.duration)&&trelSfx.duration>0)arm();else trelSfx.addEventListener("loadedmetadata",arm,{once:true});
+  trelSfx.onended=endTrel;
+  trelSfx.onerror=endTrel;
   const p=trelSfx.play();
   if(p&&p.catch)p.catch(()=>{startMusic();reveal()});
   // safety: if the clip never starts, reveal the card and start the music anyway
-  trelFb=setTimeout(()=>{
-   if(tok!==giftTok)return;
-   const d=(isFinite(trelSfx.duration)&&trelSfx.duration>0)?trelSfx.duration:6;
-   if(giftStart)return;
-   trelSfx.pause();startMusic();reveal();
-  },((isFinite(trelSfx.duration)&&trelSfx.duration>0)?trelSfx.duration:6)*1000+1500);
+  const d=(isFinite(trelSfx.duration)&&trelSfx.duration>0)?trelSfx.duration:6;
+  trelFb=setTimeout(endTrel,d*1000+1500);
  }catch(e){}
 }
 // sleigh + parallax
