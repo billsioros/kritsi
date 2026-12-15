@@ -131,7 +131,8 @@ html.shake{animation:bodysk .45s ease-out}
 .poem-text{display:block;flex:1 1 auto;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent)}
 .poem-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:none;background:var(--gold);border-radius:99px;width:24px;height:24px;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s;flex:0 0 auto;align-self:center;margin:2px 0 1px;z-index:10;cursor:pointer}
 .poem-link:hover{transform:scale(1.25) rotate(-5deg)}
-.back.gift{background:linear-gradient(160deg,#fff4d6,#ffd1dc);border-color:var(--gold);padding:5px 4px;gap:2px}
+.back.gift{background:linear-gradient(160deg,#fff4d6,#ffd1dc);border-color:var(--gold);padding:5px 4px;gap:2px;justify-content:flex-start}
+.back.gift .riddle-btn{margin-top:auto}
 .back .amt{font-family:"Playfair Display",serif;font-size:clamp(1.1rem,4vw,1.6rem);font-weight:800;color:var(--coral)}
 .back.gift .amt{font-size:clamp(1rem,4vw,1.6rem);line-height:1.05}
 .back em{font-style:normal;font-weight:700}
@@ -214,8 +215,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 #rEye{font-size:1.5rem;width:54px;height:44px;border-radius:99px;border:3px solid #fff8ee;background:var(--pink);cursor:pointer;box-shadow:0 4px 0 rgba(10,15,50,.45);transition:transform .15s}
 #rEye:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(10,15,50,.45)}
 #rEye[aria-pressed="true"]{background:var(--gold)}
-#ra{font-weight:700;font-size:1.05rem;margin:14px 0 0;padding:10px;border-radius:12px;background:linear-gradient(90deg,var(--gold),var(--pink),var(--mint))}
-.riddle-btn{pointer-events:auto;display:inline-block;width:32px;height:32px;cursor:pointer;transition:transform .2s,filter .2s}
+#ra{font-weight:700;font-size:1.05rem;margin:14px 0 0;padding:10px;opacity:0;transition:opacity .45s ease}
+#ra.show{opacity:1}
+.riddle-btn{pointer-events:auto;display:inline-block;width:24px;height:24px;align-self:center;margin:2px 0 1px;cursor:pointer;transition:transform .2s,filter .2s}
 .riddle-btn svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
 .riddle-btn:hover{transform:scale(1.2) rotate(-6deg);filter:drop-shadow(0 0 6px rgba(143,211,192,.9))}
 .trel{width:140px;height:140px;margin:-4px auto 0}
@@ -915,7 +917,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   <h3 id="rt">A prophecy for you</h3>
   <p id="rq"></p>
   <button type="button" id="rEye" aria-pressed="false" aria-label="Show the answer">👁</button>
-  <p id="ra" hidden></p>
+  <p id="ra"></p>
  </div>
 </div>
 
@@ -1915,9 +1917,9 @@ if(dobbyHop)dobbyHop.addEventListener("click",dobbyVisit);
 
 // Gift riddles: the eye reveals the answer
 const riddleEl=$("riddle"),rEye=$("rEye"),rAns=$("ra");
-function showRiddle(n){const g=GIFTS[n];if(!g)return;$("rq").textContent=g.riddle;rAns.textContent=g.reveal||("Answer: "+g.label);rAns.hidden=true;rEye.setAttribute("aria-pressed","false");rEye.setAttribute("aria-label","Show the answer");riddleEl.hidden=false;$("rClose").focus()}
+function showRiddle(n){const g=GIFTS[n];if(!g)return;$("rq").textContent=g.riddle;rAns.textContent=g.reveal||("Answer: "+g.label);rAns.classList.remove("show");rEye.setAttribute("aria-pressed","false");rEye.setAttribute("aria-label","Show the answer");riddleEl.hidden=false;$("rClose").focus()}
 const hideRiddle=()=>{riddleEl.hidden=true};
-rEye.onclick=()=>{const on=rAns.hidden;rAns.hidden=!on;rEye.setAttribute("aria-pressed",on);rEye.setAttribute("aria-label",on?"Hide the answer":"Show the answer")};
+rEye.onclick=()=>{const on=!rAns.classList.contains("show");rAns.classList.toggle("show",on);rEye.setAttribute("aria-pressed",on);rEye.setAttribute("aria-label",on?"Hide the answer":"Show the answer")};
 $("rClose").onclick=hideRiddle;
 riddleEl.addEventListener("click",e=>{if(e.target===riddleEl)hideRiddle()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!riddleEl.hidden)hideRiddle()});
