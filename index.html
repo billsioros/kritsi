@@ -1374,7 +1374,7 @@ function openDoor(n,b){
  }
  const r=b.getBoundingClientRect(),g=GIFTS[n];
  if(preview){b.classList.add("open");paint();if(g)animMoney()}else{opened.push(n);save();paint();if(g)animMoney()}
- playJingle();
+ if(g)playGiftSong();else playJingle();
  if(g)setTimeout(()=>showRiddle(n),1100);
  const bx=r.left+r.width/2,by=r.top+r.height/2,m=g?200:145;
  if(flakeReady)snowBurst(bx,by,m);else flakeReadyP.then(()=>snowBurst(bx,by,m))}
@@ -1684,6 +1684,9 @@ function snowDraw(q){if(!flakeSpr)return;const s=q.size,age=(1-q.life)/q.d,out=M
 const jingle=new Audio("https://raw.githubusercontent.com/billsioros/chritsi-advent-calendar/master/assets/sounds/christmas-sleigh-bells-jingling.mp3");
 jingle.preload="auto";
 function playJingle(){try{jingle.currentTime=0;const p=jingle.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+// gift doors play a short clip from the Harry Potter Holiday playlist, then fade out
+const giftSong=new Audio("assets/sounds/harrys-wondrous-world.mp3");giftSong.preload="auto";let giftFade;
+function playGiftSong(){try{clearInterval(giftFade);giftSong.pause();giftSong.currentTime=0;giftSong.volume=1;const p=giftSong.play();if(p&&p.catch)p.catch(()=>{});setTimeout(()=>{const t0=performance.now(),v0=giftSong.volume;giftFade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/1500);giftSong.volume=Math.max(0,v0*(1-k));if(k>=1){clearInterval(giftFade);giftSong.pause()}},50)},3000)}catch(e){}}
 // sleigh + parallax
 const sl=$("sleigh"),mt=$("mt"),vil=$("vil");let sx=-300,sy=0,lastX=-300,mx=0,my=0,tx=0,ty=0;
 const CT=19;
