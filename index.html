@@ -212,7 +212,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 #rClose{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(43,58,119,.1);color:var(--navy);font-size:1rem;font-weight:700;line-height:1;cursor:pointer;transition:background .15s,transform .15s}
 #rClose:hover{background:rgba(43,58,119,.2);transform:scale(1.1)}
 .rcard h3{color:var(--coral);font-size:1.4rem}
-#rq{font-family:"Playfair Display",serif;font-style:italic;font-size:1.1rem;line-height:1.5;margin:14px 0}
+#rq{font-family:"Playfair Display",serif;font-style:italic;font-size:1.1rem;line-height:1.5;margin:14px 0;white-space:pre-line}
 #rEye{font-size:1.5rem;width:54px;height:44px;border-radius:99px;border:3px solid #fff8ee;background:var(--pink);cursor:pointer;box-shadow:0 4px 0 rgba(10,15,50,.45);transition:transform .15s}
 #rEye:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(10,15,50,.45)}
 #rEye[aria-pressed="true"]{background:var(--gold)}
@@ -288,8 +288,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 #shot-flash{position:fixed;inset:0;z-index:54;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,74%) var(--fy,58%),#fff 0%,#ffe9a8 12%,rgba(255,160,60,.55) 30%,rgba(255,120,40,0) 62%)}
 /* Dobby cameo: tap the freed elf on the snow mound and he is free again (with the sock). */
 #dobby,#harry{position:fixed;left:50%;top:50%;width:clamp(210px,35vw,350px);z-index:76;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.55);transition:opacity .28s,transform .5s cubic-bezier(.2,1.35,.4,1);filter:drop-shadow(0 16px 28px rgba(0,0,0,.45))}
-#harry{z-index:77;width:clamp(230px,40vw,400px);transition:opacity .7s ease,transform .5s cubic-bezier(.2,1.35,.4,1)}
+#harry{z-index:77;width:min(92vw,80vh,720px);transition:opacity .7s ease,transform .5s cubic-bezier(.2,1.35,.4,1)}
 #dobby.in,#harry.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#harry.in{opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity 0s,transform .5s cubic-bezier(.2,1.35,.4,1)}
 #dobby svg,#harry svg{display:block;width:100%;height:auto}
 #shot-flash.on{animation:shotflash .34s ease-out}
 @keyframes shotflash{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
@@ -1511,7 +1512,7 @@ const ANNOUNCEMENTS = [
 // another day, change its number here; the day it leaves keeps its poem.
 const GIFTS = {
  16: {label:"Shopping with me", reveal:"A shopping date together. Your choice of one: the Coat, the Zara Outfit, the Dress, or the Dfyne Set.", amount:150, riddle:"A day unboxed, a promise shared. Four shadows wait at the threshold, and only one may cross: one that keeps winter on the rack. Two empty sleeves, a spine unboned, eyes sewn shut to keep her warm; one cut in Madrid; one that silences a room; one born for sweat and matched head to toe. I hold no gold, yet I walk every aisle until she chooses. What am I?"},
- 25: {label:"The final surprise", reveal:"You", amount:0, riddle:"Not wrapped in paper, not tied with string. Before the first door opened, you were already the reason for every one. You turn a house into a home, a hard day into a softer one, and a future into something to look forward to. The season is only a mirror; the gift is the one I get to call my wife. Who is the final surprise?"}
+   25: {label:"The final surprise", reveal:"You", amount:0, riddle:"No ribbon binds me, no box holds my shape,\nYet every lock yields to the warmth in my wake.\nI was there before winter hung frost on the pane,\nAnd I mend what the hours have weathered and strained.\nYou will not find me tucked under pine,\nFor the prize is the hand that is holding out mine.\n\nI am the quiet behind every door\nName the surprise, and I am yours once more."}
 };
 const GOAL = Object.values(GIFTS).reduce((s,g)=>s+g.amount,0); // kept hidden until the globe fills
 const ADVENT_DAYS = [
@@ -2315,8 +2316,8 @@ function playGiftSong(onDone,n){
     wizardSfx.volume=Math.max(0,Math.min(1,k));
     if(k>=1){clearInterval(giftFade);giftFade=0}
    },50);
-   giftStart=setTimeout(()=>{if(tok===giftTok&&!finished)showHarry()},3000);
-   trelFb=setTimeout(reveal,8000);
+   giftStart=setTimeout(()=>{if(tok===giftTok&&!finished)showHarry()},1500);
+   trelFb=setTimeout(reveal,6500);
    return;
   }
   const sfx=trelSfx,song=giftSong;
