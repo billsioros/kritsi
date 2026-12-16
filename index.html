@@ -2274,7 +2274,7 @@ const hideHarry=()=>{if(!harryEl)return;harryEl.classList.remove("in");try{harry
 let giftFade=0,giftStart=0,trelFb=0,trelWatch=0,giftTok=0,giftDone=null;
 function playGiftSong(onDone,n){
  try{
-  if(n===25){ // final door: Harry appears while the wizard clip plays from 0:12 with a fade in
+  if(n===25){ // final door: fixed timeline (3s music, 5s Harry, flip popup, 3s music, fade out)
    if(giftDone){const f=giftDone;giftDone=null;try{f()}catch(e){}}
    const tok=++giftTok,XF=1.6;
    clearInterval(giftFade);clearTimeout(giftStart);clearTimeout(trelFb);clearInterval(trelWatch);
@@ -2282,28 +2282,28 @@ function playGiftSong(onDone,n){
    trelSfx.pause();trelSfx.currentTime=0;giftSong.pause();giftSong.currentTime=0;giftSong.volume=0;
    wizardSfx.onended=null;wizardSfx.onerror=null;
    wizardSfx.pause();try{wizardSfx.currentTime=12}catch(e){}wizardSfx.volume=0;
-   showHarry();
+   hideHarry();
    let finished=false;
-   const reveal=()=>{ // hide Harry and flip the card once the clip ends
+   const fadeOut=()=>{ // fade the music out after 3 seconds of popup play
+    if(tok!==giftTok)return;
+    const t1=performance.now(),v0=wizardSfx.volume;
+    giftFade=setInterval(()=>{
+     if(tok!==giftTok){clearInterval(giftFade);return}
+     const k=Math.min(1,(performance.now()-t1)/1500);
+     wizardSfx.volume=Math.max(0,v0*(1-k));
+     if(k>=1){clearInterval(giftFade);giftFade=0;wizardSfx.pause()}
+    },50);
+   };
+   const reveal=()=>{ // hide Harry and flip the card after 5 seconds on screen
     if(finished||tok!==giftTok)return;
-    finished=true;giftDone=null;clearInterval(giftFade);giftFade=0;clearInterval(trelWatch);trelWatch=0;clearTimeout(trelFb);trelFb=0;
+    finished=true;giftDone=null;clearInterval(giftFade);giftFade=0;clearTimeout(giftStart);giftStart=0;clearTimeout(trelFb);trelFb=0;
     hideHarry();
     if(onDone){try{onDone()}catch(e){}}
-   };
-   const endClip=()=>{
-    if(tok!==giftTok||finished)return;
-    if(!wizardSfx.ended&&!wizardSfx.paused)return;
-    reveal();
-   };
-   const failed=()=>{
-    if(tok!==giftTok||finished)return;
-    reveal();
+    giftStart=setTimeout(fadeOut,3000);
    };
    giftDone=reveal;
-   wizardSfx.onended=endClip;
-   wizardSfx.onerror=failed;
    const p=wizardSfx.play();
-   if(p&&p.catch)p.catch(failed);
+   if(p&&p.catch)p.catch(()=>{}); // the timeline still runs if the audio is blocked
    const t0=performance.now();
    giftFade=setInterval(()=>{
     if(tok!==giftTok){clearInterval(giftFade);return}
@@ -2311,15 +2311,8 @@ function playGiftSong(onDone,n){
     wizardSfx.volume=Math.max(0,Math.min(1,k));
     if(k>=1){clearInterval(giftFade);giftFade=0}
    },50);
-   trelWatch=setInterval(()=>{
-    if(tok!==giftTok||finished)return;
-    const d=wizardSfx.duration;
-    if(wizardSfx.ended||(isFinite(d)&&d>0&&wizardSfx.currentTime>=d-0.05&&!wizardSfx.paused))reveal();
-   },100);
-   trelFb=setTimeout(()=>{
-    if(tok!==giftTok||finished)return;
-    if(wizardSfx.readyState<1||!isFinite(wizardSfx.duration)||wizardSfx.duration<=0)reveal();
-   },12000);
+   giftStart=setTimeout(()=>{if(tok===giftTok&&!finished)showHarry()},3000);
+   trelFb=setTimeout(reveal,8000);
    return;
   }
   const sfx=trelSfx,song=giftSong;
