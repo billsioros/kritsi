@@ -287,9 +287,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 #arthur.firing #arthur-zoom{transform:scale(2.35);transition:transform .14s cubic-bezier(.2,.9,.2,1.15)}
 #shot-flash{position:fixed;inset:0;z-index:54;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,74%) var(--fy,58%),#fff 0%,#ffe9a8 12%,rgba(255,160,60,.55) 30%,rgba(255,120,40,0) 62%)}
 /* Dobby cameo: tap the freed elf on the snow mound and he is free again (with the sock). */
-#dobby{position:fixed;left:50%;top:50%;width:clamp(210px,35vw,350px);z-index:76;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.55);transition:opacity .28s,transform .5s cubic-bezier(.2,1.35,.4,1);filter:drop-shadow(0 16px 28px rgba(0,0,0,.45))}
-#dobby.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#dobby svg{display:block;width:100%;height:auto}
+#dobby,#harry{position:fixed;left:50%;top:50%;width:clamp(210px,35vw,350px);z-index:76;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.55);transition:opacity .28s,transform .5s cubic-bezier(.2,1.35,.4,1);filter:drop-shadow(0 16px 28px rgba(0,0,0,.45))}
+#harry{z-index:77;width:clamp(230px,40vw,400px)}
+#dobby.in,#harry.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#dobby svg,#harry svg{display:block;width:100%;height:auto}
 #shot-flash.on{animation:shotflash .34s ease-out}
 @keyframes shotflash{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
 /* Saphira fire cameo: right-click the dragon and she rears up breathing fire; the blast swallows the click menu. */
@@ -660,6 +661,85 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 
 <footer id="fine"><p id="foot"></p><p id="terms"></p></footer>
 <div id="tools"><button id="prev" aria-pressed="false">Preview: unlock all</button><button id="reset">Reset calendar</button></div>
+<template id="wand-tpl">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="320" height="320">
+  <g id="card-holly-wand">
+    <animateTransform attributeName="transform" type="rotate" values="0 7 25; -6 7 25; 2 7 25; -3 7 25; 0 7 25" keyTimes="0; 0.28; 0.55; 0.8; 1" dur="2.4s" repeatCount="indefinite" />
+    <rect x="4" y="26" width="3" height="2" fill="#2e180d" />
+    <rect x="5" y="25" width="3" height="2" fill="#422313" />
+    <rect x="5" y="26" width="1" height="1" fill="#6b3c23" />
+    <rect x="6" y="23" width="3" height="3" fill="#4f2b18" />
+    <rect x="7" y="22" width="3" height="2" fill="#633720" />
+    <rect x="8" y="20" width="3" height="3" fill="#361c0f" />
+    <rect x="9" y="20" width="2" height="2" fill="#7a4529" />
+    <rect x="10" y="18" width="3" height="3" fill="#59321d" />
+    <rect x="12" y="16" width="3" height="3" fill="#693b23" />
+    <rect x="14" y="14" width="3" height="3" fill="#59321d" />
+    <rect x="16" y="12" width="2" height="3" fill="#734227" />
+    <rect x="18" y="10" width="2" height="3" fill="#693b23" />
+    <rect x="20" y="8" width="2" height="2" fill="#7d482b" />
+    <rect x="22" y="6" width="2" height="2" fill="#8c5232" />
+    <rect x="24" y="5" width="1" height="2" fill="#9e5e3b" />
+    <rect x="10" y="18" width="1" height="1" fill="#8c5232" />
+    <rect x="12" y="16" width="1" height="1" fill="#9c5c3a" />
+    <rect x="14" y="14" width="1" height="1" fill="#9c5c3a" />
+    <rect x="16" y="12" width="1" height="1" fill="#ab6743" />
+    <rect x="18" y="10" width="1" height="1" fill="#ba724c" />
+    <rect x="20" y="8" width="1" height="1" fill="#c97e55" />
+    <rect x="22" y="6" width="1" height="1" fill="#e0986e" />
+    <rect x="24" y="5" width="1" height="1" fill="#fff2cc" />
+    <g>
+      <animate attributeName="opacity" values="0.35; 1; 0.5; 1; 0.35" keyTimes="0; 0.28; 0.55; 0.8; 1" dur="2.4s" repeatCount="indefinite" />
+      <rect x="23" y="4" width="3" height="3" fill="#ffd966" opacity="0.55" />
+      <rect x="24" y="3" width="1" height="5" fill="#fff5d1" />
+      <rect x="22" y="5" width="5" height="1" fill="#fff5d1" />
+      <rect x="24" y="5" width="1" height="1" fill="#ffffff" />
+    </g>
+  </g>
+  <g id="card-wand-particles">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 1; -2 -2; -5 -5" keyTimes="0; 0.5; 1" dur="2.4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0; 1; 0" keyTimes="0; 0.35; 1" dur="2.4s" repeatCount="indefinite" />
+      <rect x="22" y="6" width="1" height="1" fill="#ffffff" />
+      <rect x="21" y="6" width="3" height="1" fill="#ffd966" opacity="0.65" />
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 1; 2 -2; 4 -4" keyTimes="0; 0.5; 1" dur="2.4s" begin="0.75s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0; 0.95; 0" keyTimes="0; 0.4; 1" dur="2.4s" begin="0.75s" repeatCount="indefinite" />
+      <rect x="25" y="7" width="1" height="1" fill="#fff2b2" />
+      <rect x="25" y="6" width="1" height="3" fill="#ffbe3b" opacity="0.6" />
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; -2 -3; -4 -6" keyTimes="0; 0.5; 1" dur="2.4s" begin="1.5s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0; 1; 0" keyTimes="0; 0.35; 1" dur="2.4s" begin="1.5s" repeatCount="indefinite" />
+      <rect x="17" y="13" width="1" height="1" fill="#ffffff" />
+      <rect x="16" y="13" width="3" height="1" fill="#ffe680" opacity="0.6" />
+    </g>
+    <g>
+      <animate attributeName="opacity" values="0; 1; 0; 0" keyTimes="0; 0.28; 0.58; 1" dur="2.4s" repeatCount="indefinite" />
+      <rect x="28" y="2" width="1" height="3" fill="#fff2cc" />
+      <rect x="27" y="3" width="3" height="1" fill="#ffd966" />
+    </g>
+    <g>
+      <animate attributeName="opacity" values="0; 0; 1; 0" keyTimes="0; 0.42; 0.72; 1" dur="2.4s" repeatCount="indefinite" />
+      <rect x="15" y="4" width="1" height="3" fill="#fff2cc" />
+      <rect x="14" y="5" width="3" height="1" fill="#ffd966" />
+    </g>
+    <rect x="27" y="11" width="1" height="1" fill="#ffe8a3">
+      <animate attributeName="opacity" values="0.2; 0.95; 0.2" dur="1.8s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="translate" values="0 0; 1 -2; 0 0" dur="2.4s" repeatCount="indefinite" />
+    </rect>
+    <rect x="12" y="11" width="1" height="1" fill="#fff2b2">
+      <animate attributeName="opacity" values="0.85; 0.2; 0.85" dur="1.6s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="translate" values="0 0; -1 -2; 0 0" dur="2.4s" repeatCount="indefinite" />
+    </rect>
+    <rect x="20" y="18" width="1" height="1" fill="#ffd966">
+      <animate attributeName="opacity" values="0.15; 0.85; 0.15" dur="2.1s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="translate" values="0 0; 1 -2; 0 0" dur="2.4s" repeatCount="indefinite" />
+    </rect>
+  </g>
+</svg>
+</template>
 <template id="ball-tpl">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="320" height="320">
   <rect x="10" y="22" width="12" height="1" fill="#8c6229" />
@@ -927,8 +1007,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   <div class="trel" id="trelFinal" aria-hidden="true" hidden>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="640" height="640">
   <g id="ollivanders-lamp">
-    <rect x="4" y="42" width="1" height="2" fill="#8c7a5b" />
-    <rect x="3" y="44" width="3" height="1" fill="#a68f68" />
+    <rect x="3" y="42" width="1" height="2" fill="#8c7a5b" />
+    <rect x="2" y="44" width="3" height="1" fill="#a68f68" />
     <rect x="1" y="45" width="7" height="6" fill="#705d42" />
     <rect x="2" y="45" width="5" height="6" fill="#9c7e4e" />
     <rect x="2" y="46" width="5" height="4" fill="#d9a854" />
@@ -940,159 +1020,160 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     <rect x="3" y="52" width="3" height="3" fill="#8f6e3e" />
     <rect x="1" y="55" width="7" height="2" fill="#594326" />
     <rect x="2" y="55" width="5" height="1" fill="#8f6e3e" />
-    <rect x="0" y="57" width="17" height="2" fill="#3b2f26" />
-    <rect x="0" y="57" width="17" height="1" fill="#544437" />
+    <rect x="0" y="57" width="15" height="2" fill="#3b2f26" />
+    <rect x="0" y="57" width="15" height="1" fill="#544437" />
   </g>
-  <rect x="45" y="34" width="19" height="30" fill="#29221c" opacity="0.55" />
-  <rect x="48" y="37" width="13" height="27" fill="#594938" opacity="0.35" />
-  <rect x="51" y="40" width="7" height="24" fill="#8c7558" opacity="0.25" />
+  <rect x="46" y="34" width="18" height="30" fill="#29221c" opacity="0.55" />
+  <rect x="49" y="37" width="12" height="27" fill="#594938" opacity="0.35" />
+  <rect x="52" y="40" width="6" height="24" fill="#8c7558" opacity="0.25" />
   <g id="harry-torso">
-    <rect x="22" y="39" width="14" height="25" fill="#474d45" />
-    <rect x="24" y="40" width="10" height="24" fill="#5e665b" />
-    <rect x="26" y="41" width="5" height="23" fill="#70786c" />
-    <rect x="24" y="39" width="8" height="2" fill="#3a3f38" />
-    <rect x="25" y="40" width="6" height="1" fill="#6b7367" />
-    <rect x="10" y="44" width="12" height="20" fill="#3d3633" />
-    <rect x="12" y="42" width="10" height="22" fill="#544b46" />
-    <rect x="14" y="41" width="7" height="23" fill="#635953" />
-    <rect x="13" y="43" width="1" height="21" fill="#2b2624" />
-    <rect x="17" y="42" width="1" height="22" fill="#2b2624" />
-    <rect x="20" y="42" width="1" height="22" fill="#2b2624" />
-    <rect x="11" y="47" width="11" height="1" fill="#7a6f68" />
-    <rect x="11" y="53" width="11" height="1" fill="#2b2624" />
-    <rect x="11" y="59" width="11" height="1" fill="#7a6f68" />
-    <rect x="35" y="42" width="8" height="22" fill="#38312e" />
-    <rect x="36" y="43" width="5" height="21" fill="#4d443f" />
-    <rect x="37" y="44" width="3" height="20" fill="#5c524c" />
-    <rect x="38" y="43" width="1" height="21" fill="#292422" />
-    <rect x="36" y="48" width="6" height="1" fill="#6e635c" />
-    <rect x="36" y="55" width="6" height="1" fill="#292422" />
-    <rect x="19" y="38" width="5" height="4" fill="#6e635c" />
-    <rect x="20" y="39" width="3" height="2" fill="#877a72" />
-    <rect x="21" y="41" width="3" height="1" fill="#3b3431" />
-    <rect x="33" y="39" width="4" height="4" fill="#544b46" />
-    <rect x="34" y="40" width="2" height="2" fill="#695e58" />
+    <rect x="20" y="39" width="17" height="25" fill="#474d45" />
+    <rect x="22" y="40" width="13" height="24" fill="#5e665b" />
+    <rect x="25" y="41" width="7" height="23" fill="#70786c" />
+    <rect x="23" y="39" width="10" height="2" fill="#3a3f38" />
+    <rect x="24" y="40" width="8" height="1" fill="#6b7367" />
+    <rect x="8" y="44" width="13" height="20" fill="#3d3633" />
+    <rect x="10" y="42" width="12" height="22" fill="#544b46" />
+    <rect x="13" y="41" width="8" height="23" fill="#635953" />
+    <rect x="11" y="43" width="1" height="21" fill="#2b2624" />
+    <rect x="15" y="42" width="1" height="22" fill="#2b2624" />
+    <rect x="19" y="42" width="1" height="22" fill="#2b2624" />
+    <rect x="9" y="47" width="12" height="1" fill="#7a6f68" />
+    <rect x="9" y="53" width="12" height="1" fill="#2b2624" />
+    <rect x="9" y="59" width="12" height="1" fill="#7a6f68" />
+    <rect x="36" y="42" width="9" height="22" fill="#38312e" />
+    <rect x="37" y="43" width="6" height="21" fill="#4d443f" />
+    <rect x="38" y="44" width="4" height="20" fill="#5c524c" />
+    <rect x="40" y="43" width="1" height="21" fill="#292422" />
+    <rect x="37" y="48" width="7" height="1" fill="#6e635c" />
+    <rect x="37" y="55" width="7" height="1" fill="#292422" />
+    <rect x="18" y="38" width="5" height="4" fill="#6e635c" />
+    <rect x="19" y="39" width="3" height="2" fill="#877a72" />
+    <rect x="20" y="41" width="3" height="1" fill="#3b3431" />
+    <rect x="34" y="39" width="4" height="4" fill="#544b46" />
+    <rect x="35" y="40" width="2" height="2" fill="#695e58" />
   </g>
   <g id="harry-head">
     <animateTransform attributeName="transform" type="translate" values="0 0; 0 -0.6; 0 0; 0 0.4; 0 0" keyTimes="0; 0.25; 0.5; 0.75; 1" dur="2.6s" repeatCount="indefinite" />
     <animateTransform attributeName="transform" type="rotate" additive="sum" values="0 28 27; -1.4 28 27; 0 28 27; 1 28 27; 0 28 27" keyTimes="0; 0.25; 0.5; 0.75; 1" dur="2.6s" repeatCount="indefinite" />
-    <rect x="24" y="33" width="9" height="7" fill="#c48a6c" />
-    <rect x="25" y="33" width="6" height="6" fill="#db9f81" />
-    <rect x="30" y="34" width="3" height="5" fill="#a87055" />
-    <rect x="20" y="14" width="16" height="17" fill="#2b1e17" />
-    <rect x="19" y="18" width="2" height="12" fill="#241913" />
-    <rect x="35" y="18" width="2" height="11" fill="#1e140f" />
-    <rect x="20" y="30" width="2" height="2" fill="#2b1e17" />
-    <rect x="20" y="23" width="2" height="5" fill="#d19577" />
-    <rect x="20" y="24" width="1" height="3" fill="#b57a5d" />
-    <rect x="22" y="16" width="13" height="16" fill="#de9f81" />
-    <rect x="23" y="17" width="11" height="16" fill="#edb397" />
-    <rect x="22" y="24" width="2" height="6" fill="#e3a688" />
-    <rect x="33" y="21" width="2" height="9" fill="#c98b6d" />
-    <rect x="25" y="32" width="8" height="2" fill="#cf9274" />
-    <rect x="27" y="33" width="4" height="1" fill="#bd8063" />
+    <rect x="23" y="33" width="11" height="7" fill="#c48a6c" />
+    <rect x="24" y="33" width="8" height="6" fill="#db9f81" />
+    <rect x="30" y="34" width="4" height="5" fill="#a87055" />
+    <rect x="18" y="14" width="20" height="17" fill="#2b1e17" />
+    <rect x="17" y="18" width="2" height="12" fill="#241913" />
+    <rect x="37" y="18" width="2" height="11" fill="#1e140f" />
+    <rect x="18" y="30" width="2" height="2" fill="#2b1e17" />
+    <rect x="18" y="23" width="2" height="5" fill="#d19577" />
+    <rect x="18" y="24" width="1" height="3" fill="#b57a5d" />
+    <rect x="20" y="16" width="16" height="16" fill="#de9f81" />
+    <rect x="21" y="17" width="14" height="16" fill="#edb397" />
+    <rect x="20" y="24" width="3" height="6" fill="#e3a688" />
+    <rect x="34" y="21" width="2" height="9" fill="#c98b6d" />
+    <rect x="23" y="32" width="11" height="2" fill="#cf9274" />
+    <rect x="26" y="33" width="5" height="1" fill="#bd8063" />
     <rect x="29" y="23" width="2" height="5" fill="#d99b7d" />
     <rect x="29" y="27" width="3" height="1" fill="#c98b6d" />
     <rect x="30" y="27" width="1" height="1" fill="#ad7155" />
     <rect x="27" y="29" width="5" height="1" fill="#a65850" />
     <rect x="28" y="29" width="3" height="1" fill="#f5ebe6" />
     <rect x="28" y="30" width="3" height="1" fill="#c7766d" />
-    <rect x="24" y="20" width="3" height="1" fill="#2b1e17" />
-    <rect x="30" y="20" width="3" height="1" fill="#2b1e17" />
-    <rect x="25" y="22" width="2" height="2" fill="#ffffff" />
-    <rect x="26" y="22" width="1" height="2" fill="#2d6e4e" />
-    <rect x="26" y="23" width="1" height="1" fill="#121714" />
-    <rect x="31" y="22" width="2" height="2" fill="#ffffff" />
-    <rect x="31" y="22" width="1" height="2" fill="#2d6e4e" />
-    <rect x="31" y="23" width="1" height="1" fill="#121714" />
-    <rect x="24" y="21" width="4" height="1" fill="#3b332e" />
-    <rect x="24" y="25" width="4" height="1" fill="#3b332e" />
-    <rect x="24" y="22" width="1" height="3" fill="#3b332e" />
-    <rect x="28" y="22" width="1" height="3" fill="#3b332e" />
-    <rect x="22" y="22" width="2" height="1" fill="#948982" />
-    <rect x="29" y="22" width="1" height="1" fill="#3b332e" />
-    <rect x="30" y="21" width="4" height="1" fill="#3b332e" />
-    <rect x="30" y="25" width="4" height="1" fill="#3b332e" />
-    <rect x="30" y="22" width="1" height="3" fill="#3b332e" />
-    <rect x="34" y="22" width="1" height="3" fill="#3b332e" />
-    <rect x="25" y="22" width="1" height="1" fill="#fff2cc" opacity="0.8" />
-    <rect x="31" y="22" width="1" height="1" fill="#fff2cc" opacity="0.65" />
-    <rect x="23" y="10" width="9" height="2" fill="#543e32" />
-    <rect x="21" y="12" width="13" height="3" fill="#3b2a21" />
-    <rect x="20" y="15" width="16" height="3" fill="#2b1e17" />
-    <rect x="25" y="10" width="5" height="1" fill="#9c7962" />
-    <rect x="24" y="11" width="7" height="1" fill="#735644" />
-    <rect x="22" y="18" width="2" height="2" fill="#2b1e17" />
-    <rect x="25" y="18" width="2" height="2" fill="#3b2a21" />
-    <rect x="28" y="18" width="2" height="2" fill="#2b1e17" />
-    <rect x="31" y="18" width="2" height="2" fill="#3b2a21" />
-    <rect x="33" y="18" width="2" height="3" fill="#241913" />
+    <rect x="23" y="20" width="3" height="1" fill="#2b1e17" />
+    <rect x="31" y="20" width="3" height="1" fill="#2b1e17" />
+    <rect x="24" y="22" width="2" height="2" fill="#ffffff" />
+    <rect x="25" y="22" width="1" height="2" fill="#2d6e4e" />
+    <rect x="25" y="23" width="1" height="1" fill="#121714" />
+    <rect x="32" y="22" width="2" height="2" fill="#ffffff" />
+    <rect x="32" y="22" width="1" height="2" fill="#2d6e4e" />
+    <rect x="32" y="23" width="1" height="1" fill="#121714" />
+    <rect x="23" y="21" width="4" height="1" fill="#3b332e" />
+    <rect x="23" y="25" width="4" height="1" fill="#3b332e" />
+    <rect x="23" y="22" width="1" height="3" fill="#3b332e" />
+    <rect x="27" y="22" width="1" height="3" fill="#3b332e" />
+    <rect x="20" y="22" width="3" height="1" fill="#948982" />
+    <rect x="28" y="22" width="2" height="1" fill="#3b332e" />
+    <rect x="31" y="21" width="4" height="1" fill="#3b332e" />
+    <rect x="31" y="25" width="4" height="1" fill="#3b332e" />
+    <rect x="31" y="22" width="1" height="3" fill="#3b332e" />
+    <rect x="35" y="22" width="1" height="3" fill="#3b332e" />
+    <rect x="24" y="22" width="1" height="1" fill="#fff2cc" opacity="0.8" />
+    <rect x="32" y="22" width="1" height="1" fill="#fff2cc" opacity="0.65" />
+    <rect x="21" y="10" width="13" height="2" fill="#543e32" />
+    <rect x="19" y="12" width="17" height="3" fill="#3b2a21" />
+    <rect x="18" y="15" width="20" height="3" fill="#2b1e17" />
+    <rect x="24" y="10" width="7" height="1" fill="#9c7962" />
+    <rect x="22" y="11" width="10" height="1" fill="#735644" />
+    <rect x="20" y="18" width="2" height="2" fill="#2b1e17" />
+    <rect x="23" y="18" width="3" height="2" fill="#3b2a21" />
+    <rect x="27" y="18" width="2" height="2" fill="#2b1e17" />
+    <rect x="30" y="18" width="3" height="2" fill="#3b2a21" />
+    <rect x="34" y="18" width="2" height="3" fill="#241913" />
   </g>
   <g id="wand-arm-group">
     <animateTransform attributeName="transform" type="rotate" values="0 20 55; -2.4 20 55; 0 20 55; 1.4 20 55; 0 20 55" keyTimes="0; 0.25; 0.5; 0.75; 1" dur="2.6s" repeatCount="indefinite" />
-    <rect x="10" y="52" width="9" height="12" fill="#3d3633" />
-    <rect x="17" y="53" width="16" height="10" fill="#544b46" />
-    <rect x="18" y="54" width="14" height="8" fill="#635953" />
-    <rect x="20" y="53" width="1" height="10" fill="#2b2624" />
-    <rect x="24" y="53" width="1" height="10" fill="#2b2624" />
-    <rect x="28" y="53" width="1" height="10" fill="#2b2624" />
-    <rect x="17" y="57" width="15" height="1" fill="#7a6f68" />
-    <rect x="17" y="60" width="15" height="1" fill="#2b2624" />
-    <rect x="31" y="53" width="2" height="9" fill="#3d3633" />
+    <rect x="8" y="52" width="10" height="12" fill="#3d3633" />
+    <rect x="16" y="53" width="18" height="10" fill="#544b46" />
+    <rect x="17" y="54" width="16" height="8" fill="#635953" />
+    <rect x="19" y="53" width="1" height="10" fill="#2b2624" />
+    <rect x="23" y="53" width="1" height="10" fill="#2b2624" />
+    <rect x="27" y="53" width="1" height="10" fill="#2b2624" />
+    <rect x="31" y="53" width="1" height="10" fill="#2b2624" />
+    <rect x="16" y="57" width="17" height="1" fill="#7a6f68" />
+    <rect x="16" y="60" width="17" height="1" fill="#2b2624" />
+    <rect x="32" y="53" width="2" height="9" fill="#3d3633" />
     <g id="holly-wand">
-      <rect x="33" y="49" width="2" height="4" fill="#361e11" />
-      <rect x="34" y="48" width="2" height="2" fill="#4a2b1a" />
-      <rect x="35" y="44" width="2" height="4" fill="#54321f" />
-      <rect x="36" y="40" width="2" height="4" fill="#633b25" />
-      <rect x="37" y="36" width="2" height="4" fill="#54321f" />
-      <rect x="38" y="32" width="2" height="4" fill="#633b25" />
-      <rect x="39" y="28" width="2" height="4" fill="#54321f" />
-      <rect x="40" y="24" width="2" height="4" fill="#633b25" />
-      <rect x="41" y="20" width="2" height="4" fill="#54321f" />
-      <rect x="42" y="16" width="1" height="4" fill="#6e432b" />
-      <rect x="43" y="12" width="1" height="4" fill="#7d4d32" />
-      <rect x="44" y="9" width="1" height="3" fill="#8f593b" />
-      <rect x="36" y="41" width="1" height="2" fill="#945d3e" />
-      <rect x="38" y="33" width="1" height="2" fill="#945d3e" />
-      <rect x="40" y="25" width="1" height="2" fill="#a36948" />
-      <rect x="42" y="17" width="1" height="2" fill="#b37552" />
-      <rect x="44" y="9" width="1" height="2" fill="#ffe09e" />
+      <rect x="34" y="49" width="2" height="4" fill="#361e11" />
+      <rect x="35" y="48" width="2" height="2" fill="#4a2b1a" />
+      <rect x="36" y="44" width="2" height="4" fill="#54321f" />
+      <rect x="37" y="40" width="2" height="4" fill="#633b25" />
+      <rect x="38" y="36" width="2" height="4" fill="#54321f" />
+      <rect x="39" y="32" width="2" height="4" fill="#633b25" />
+      <rect x="40" y="28" width="2" height="4" fill="#54321f" />
+      <rect x="41" y="24" width="2" height="4" fill="#633b25" />
+      <rect x="42" y="20" width="2" height="4" fill="#54321f" />
+      <rect x="43" y="16" width="1" height="4" fill="#6e432b" />
+      <rect x="44" y="12" width="1" height="4" fill="#7d4d32" />
+      <rect x="45" y="9" width="1" height="3" fill="#8f593b" />
+      <rect x="37" y="41" width="1" height="2" fill="#945d3e" />
+      <rect x="39" y="33" width="1" height="2" fill="#945d3e" />
+      <rect x="41" y="25" width="1" height="2" fill="#a36948" />
+      <rect x="43" y="17" width="1" height="2" fill="#b37552" />
+      <rect x="45" y="9" width="1" height="2" fill="#ffe09e" />
     </g>
-    <rect x="32" y="49" width="4" height="11" fill="#d99b7e" />
-    <rect x="32" y="47" width="2" height="3" fill="#edb397" />
-    <rect x="33" y="50" width="4" height="2" fill="#edb397" />
-    <rect x="33" y="52" width="5" height="2" fill="#e0a487" />
-    <rect x="33" y="54" width="5" height="2" fill="#edb397" />
-    <rect x="33" y="56" width="4" height="2" fill="#cf9274" />
-    <rect x="33" y="51" width="4" height="1" fill="#b57a5d" />
-    <rect x="33" y="53" width="5" height="1" fill="#b57a5d" />
-    <rect x="33" y="55" width="4" height="1" fill="#b57a5d" />
+    <rect x="33" y="49" width="4" height="11" fill="#d99b7e" />
+    <rect x="33" y="47" width="2" height="3" fill="#edb397" />
+    <rect x="34" y="50" width="4" height="2" fill="#edb397" />
+    <rect x="34" y="52" width="5" height="2" fill="#e0a487" />
+    <rect x="34" y="54" width="5" height="2" fill="#edb397" />
+    <rect x="34" y="56" width="4" height="2" fill="#cf9274" />
+    <rect x="34" y="51" width="4" height="1" fill="#b57a5d" />
+    <rect x="34" y="53" width="5" height="1" fill="#b57a5d" />
+    <rect x="34" y="55" width="4" height="1" fill="#b57a5d" />
   </g>
   <g id="wand-magic-particles">
     <g>
       <animate attributeName="opacity" values="0.35; 1; 0.55; 1; 0.35" keyTimes="0; 0.25; 0.5; 0.75; 1" dur="2.6s" repeatCount="indefinite" />
-      <rect x="43" y="8" width="3" height="3" fill="#ffd966" opacity="0.5" />
-      <rect x="44" y="7" width="1" height="5" fill="#fff5d1" />
-      <rect x="42" y="9" width="5" height="1" fill="#fff5d1" />
-      <rect x="44" y="9" width="1" height="1" fill="#ffffff" />
+      <rect x="44" y="8" width="3" height="3" fill="#ffd966" opacity="0.5" />
+      <rect x="45" y="7" width="1" height="5" fill="#fff5d1" />
+      <rect x="43" y="9" width="5" height="1" fill="#fff5d1" />
+      <rect x="45" y="9" width="1" height="1" fill="#ffffff" />
     </g>
     <g>
       <animateTransform attributeName="transform" type="translate" values="0 2; -2 -4; -5 -9" keyTimes="0; 0.5; 1" dur="2.6s" repeatCount="indefinite" />
       <animate attributeName="opacity" values="0; 1; 0" keyTimes="0; 0.35; 1" dur="2.6s" repeatCount="indefinite" />
-      <rect x="43" y="7" width="1" height="1" fill="#ffffff" />
-      <rect x="42" y="7" width="3" height="1" fill="#ffd966" opacity="0.6" />
+      <rect x="44" y="7" width="1" height="1" fill="#ffffff" />
+      <rect x="43" y="7" width="3" height="1" fill="#ffd966" opacity="0.6" />
     </g>
     <g>
       <animateTransform attributeName="transform" type="translate" values="0 1; 3 -4; 6 -8" keyTimes="0; 0.5; 1" dur="2.6s" begin="0.85s" repeatCount="indefinite" />
       <animate attributeName="opacity" values="0; 0.95; 0" keyTimes="0; 0.4; 1" dur="2.6s" begin="0.85s" repeatCount="indefinite" />
-      <rect x="46" y="10" width="1" height="1" fill="#fff2b2" />
-      <rect x="46" y="9" width="1" height="3" fill="#ffbe3b" opacity="0.6" />
+      <rect x="47" y="10" width="1" height="1" fill="#fff2b2" />
+      <rect x="47" y="9" width="1" height="3" fill="#ffbe3b" opacity="0.6" />
     </g>
     <g>
       <animateTransform attributeName="transform" type="translate" values="0 2; -3 -2; -6 -6" keyTimes="0; 0.5; 1" dur="2.6s" begin="1.65s" repeatCount="indefinite" />
       <animate attributeName="opacity" values="0; 1; 0" keyTimes="0; 0.35; 1" dur="2.6s" begin="1.65s" repeatCount="indefinite" />
-      <rect x="39" y="20" width="1" height="1" fill="#ffffff" />
-      <rect x="38" y="20" width="3" height="1" fill="#ffe680" opacity="0.6" />
+      <rect x="40" y="20" width="1" height="1" fill="#ffffff" />
+      <rect x="39" y="20" width="3" height="1" fill="#ffe680" opacity="0.6" />
     </g>
     <g>
       <animate attributeName="opacity" values="0; 1; 0; 0" keyTimes="0; 0.25; 0.55; 1" dur="2.6s" repeatCount="indefinite" />
@@ -1101,18 +1182,18 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     </g>
     <g>
       <animate attributeName="opacity" values="0; 0; 1; 0" keyTimes="0; 0.4; 0.7; 1" dur="2.6s" repeatCount="indefinite" />
-      <rect x="36" y="6" width="1" height="3" fill="#fff2cc" />
-      <rect x="35" y="7" width="3" height="1" fill="#ffd966" />
+      <rect x="37" y="6" width="1" height="3" fill="#fff2cc" />
+      <rect x="36" y="7" width="3" height="1" fill="#ffd966" />
     </g>
     <rect x="49" y="17" width="1" height="1" fill="#ffe8a3">
       <animate attributeName="opacity" values="0.2; 0.95; 0.2" dur="1.9s" repeatCount="indefinite" />
       <animateTransform attributeName="transform" type="translate" values="0 0; 1 -3; 0 0" dur="2.6s" repeatCount="indefinite" />
     </rect>
-    <rect x="37" y="30" width="1" height="1" fill="#fff2b2">
+    <rect x="38" y="30" width="1" height="1" fill="#fff2b2">
       <animate attributeName="opacity" values="0.85; 0.2; 0.85" dur="1.7s" repeatCount="indefinite" />
       <animateTransform attributeName="transform" type="translate" values="0 0; -1 -3; 0 0" dur="2.6s" repeatCount="indefinite" />
     </rect>
-    <rect x="14" y="24" width="1" height="1" fill="#ffd966">
+    <rect x="13" y="24" width="1" height="1" fill="#ffd966">
       <animate attributeName="opacity" values="0.15; 0.8; 0.15" dur="2.2s" repeatCount="indefinite" />
       <animateTransform attributeName="transform" type="translate" values="0 0; 1 -2; 0 0" dur="2.6s" repeatCount="indefinite" />
     </rect>
@@ -1122,7 +1203,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
     </rect>
   </g>
 </svg>
-  </div>
+
   <h3 id="rt">A prophecy for you</h3>
   <p id="rq"></p>
   <button type="button" id="rEye" aria-pressed="false" aria-label="Show the answer">👁</button>
@@ -1261,6 +1342,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   </svg>
  </div>
 </div>
+<div id="harry" aria-hidden="true"></div>
 <div id="dobby" aria-hidden="true">
  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <g transform="translate(32, 32) scale(1.14) translate(-32, -32)">
@@ -1820,13 +1902,13 @@ function castle(ox,oy){let g=`<path d='M${ox-40} ${oy+90}L${ox-6} ${oy+4}H${ox+3
  $('vil').innerHTML=h})();
 
 // calendar
-const BALL=$("ball-tpl").innerHTML;
+const BALL=$("ball-tpl").innerHTML,WAND=$("wand-tpl").innerHTML;
 const grid=$("grid"),pal=["#f4a7b9","#ef6f7a","#7fa89b","#6d8fe8","#2b3a77","#8fd3c0","#c9b3e6","#d9577a"];
 ADVENT_DAYS.forEach((d,i)=>{const n=i+1,b=document.createElement("button");b.className="door";b.dataset.n=n;b.setAttribute("aria-label","Door "+n);
  const gift=GIFTS[n];
  const poemLink=d.poem&&d.poem.url?`<a class="poem-link" href="${d.poem.url}" target="_blank" rel="noopener" title="Read full poem on Poetry Foundation" onclick="event.stopPropagation();event.stopImmediatePropagation();">📖</a>`:"";
  const backContent=gift
-  ?`${gift.amount?`<span class="amt">€${gift.amount}</span>`:""}<span class="riddle-btn" role="button" tabindex="0" aria-label="Show prophecy" title="Show prophecy">${BALL}</span>`
+  ?`${gift.amount?`<span class="amt">€${gift.amount}</span>`:""}<span class="riddle-btn" role="button" tabindex="0" aria-label="Show prophecy" title="Show prophecy">${n===25?WAND:BALL}</span>`
   :(d.poem&&d.poem.title
    ?`<span class="poem-text"><strong class="poem-title">${d.poem.title}</strong><span class="poem-author">${d.poem.author}</span><span class="poem-line">${d.poem.line}</span></span>${poemLink}`
    :"");
@@ -2185,11 +2267,62 @@ function playJingle(){try{jingle.currentTime=0;const p=jingle.play();if(p&&p.cat
 const trelSfx=new Audio("assets/sounds/sybill-trelawney.mp3");trelSfx.preload="auto";
 const giftSong=new Audio("assets/sounds/harrys-wondrous-world.mp3");giftSong.preload="auto";
 const wizardSfx=new Audio("assets/sounds/you_re_a_wizard_harry.mp3");wizardSfx.preload="auto";
-const surpriseSong=new Audio("assets/sounds/surprise.mp3");surpriseSong.preload="auto";
+const harryEl=$("harry"),harrySvg=harryEl&&$("trelFinal")?$("trelFinal").querySelector("svg").cloneNode(true):null;
+if(harrySvg)harryEl.appendChild(harrySvg);
+const showHarry=()=>{if(!harryEl||!harrySvg)return;harryEl.classList.remove("in");try{harrySvg.pauseAnimations();harrySvg.setCurrentTime(0);harrySvg.unpauseAnimations()}catch(e){}void harryEl.offsetWidth;harryEl.classList.add("in")};
+const hideHarry=()=>{if(!harryEl)return;harryEl.classList.remove("in");try{harrySvg.pauseAnimations()}catch(e){}};
 let giftFade=0,giftStart=0,trelFb=0,trelWatch=0,giftTok=0,giftDone=null;
 function playGiftSong(onDone,n){
  try{
-  const sfx=n===25?wizardSfx:trelSfx,song=n===25?surpriseSong:giftSong;
+  if(n===25){ // final door: Harry appears while the wizard clip plays from 0:12 with a fade in
+   if(giftDone){const f=giftDone;giftDone=null;try{f()}catch(e){}}
+   const tok=++giftTok,XF=1.6;
+   clearInterval(giftFade);clearTimeout(giftStart);clearTimeout(trelFb);clearInterval(trelWatch);
+   giftFade=0;giftStart=0;trelFb=0;trelWatch=0;
+   trelSfx.pause();trelSfx.currentTime=0;giftSong.pause();giftSong.currentTime=0;giftSong.volume=0;
+   wizardSfx.onended=null;wizardSfx.onerror=null;
+   wizardSfx.pause();try{wizardSfx.currentTime=12}catch(e){}wizardSfx.volume=0;
+   showHarry();
+   let finished=false;
+   const reveal=()=>{ // hide Harry and flip the card once the clip ends
+    if(finished||tok!==giftTok)return;
+    finished=true;giftDone=null;clearInterval(giftFade);giftFade=0;clearInterval(trelWatch);trelWatch=0;clearTimeout(trelFb);trelFb=0;
+    hideHarry();
+    if(onDone){try{onDone()}catch(e){}}
+   };
+   const endClip=()=>{
+    if(tok!==giftTok||finished)return;
+    if(!wizardSfx.ended&&!wizardSfx.paused)return;
+    reveal();
+   };
+   const failed=()=>{
+    if(tok!==giftTok||finished)return;
+    reveal();
+   };
+   giftDone=reveal;
+   wizardSfx.onended=endClip;
+   wizardSfx.onerror=failed;
+   const p=wizardSfx.play();
+   if(p&&p.catch)p.catch(failed);
+   const t0=performance.now();
+   giftFade=setInterval(()=>{
+    if(tok!==giftTok){clearInterval(giftFade);return}
+    const k=Math.min(1,(performance.now()-t0)/(XF*1000));
+    wizardSfx.volume=Math.max(0,Math.min(1,k));
+    if(k>=1){clearInterval(giftFade);giftFade=0}
+   },50);
+   trelWatch=setInterval(()=>{
+    if(tok!==giftTok||finished)return;
+    const d=wizardSfx.duration;
+    if(wizardSfx.ended||(isFinite(d)&&d>0&&wizardSfx.currentTime>=d-0.05&&!wizardSfx.paused))reveal();
+   },100);
+   trelFb=setTimeout(()=>{
+    if(tok!==giftTok||finished)return;
+    if(wizardSfx.readyState<1||!isFinite(wizardSfx.duration)||wizardSfx.duration<=0)reveal();
+   },12000);
+   return;
+  }
+  const sfx=trelSfx,song=giftSong;
   if(giftDone){const f=giftDone;giftDone=null;try{f()}catch(e){}}
   const tok=++giftTok,XF=1.6;
   clearInterval(giftFade);clearTimeout(giftStart);clearTimeout(trelFb);clearInterval(trelWatch);
@@ -2197,6 +2330,8 @@ function playGiftSong(onDone,n){
   song.pause();song.currentTime=0;song.volume=0;
   sfx.onended=null;sfx.onerror=null;
   sfx.pause();sfx.currentTime=0;sfx.volume=1;
+  hideHarry();
+  if(n===25)showHarry();
   let finished=false,musicStarted=false;
   const fade=()=>{ // fade the music out after 5 seconds of full play
    if(tok!==giftTok)return;
@@ -2211,6 +2346,7 @@ function playGiftSong(onDone,n){
   const startMusic=()=>{ // fade the music in from the start
    if(tok!==giftTok||musicStarted)return;
    musicStarted=true;
+   hideHarry();
    song.pause();song.currentTime=3;song.volume=0;
    const p=song.play();if(p&&p.catch)p.catch(()=>{});
    const t0=performance.now();
@@ -2313,7 +2449,7 @@ const saphiraImg=saphiraFire&&saphiraFire.querySelector("img");
 const saphiraLoad=()=>{if(saphiraImg&&!saphiraImg.getAttribute("src"))saphiraImg.src=saphiraImg.getAttribute("data-src")};
 if(innerWidth>700)saphiraLoad(); // desktop-only cameo: don't fetch the 1.9 MB frame on phones
 addEventListener("resize",()=>{if(innerWidth>700)saphiraLoad()},{passive:true});
-const saphiraSfx=new Audio("assets/saphira.mp3");saphiraSfx.preload="auto";
+const saphiraSfx=new Audio("assets/sounds/saphira.mp3");saphiraSfx.preload="auto";
 let saphiraTimers=[],saphiraGen=0,saphiraBusy=false;
 const saphiraLater=(g,ms,fn)=>saphiraTimers.push(setTimeout(()=>{if(g===saphiraGen)fn()},ms));
 function saphiraRoar(e){
