@@ -1603,9 +1603,10 @@ let opened=[],preview=false,shown=0;
 try{opened=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){opened=[]}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(opened))}catch(e){}};
 const GREEK_TZ="Europe/Athens";
-const greekNow=()=>{const o={};new Intl.DateTimeFormat("en-GB",{timeZone:GREEK_TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(p=>o[p.type]=p.value);return{month:+o.month,day:+o.day,hour:+o.hour}};
+const greekNow=()=>{const o={};new Intl.DateTimeFormat("en-GB",{timeZone:GREEK_TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(p=>o[p.type]=p.value);return{month:+o.month,day:+o.day,hour:+o.hour,minute:+o.minute,second:+o.second}};
 const today=()=>{const g=greekNow();return g.month===12?g.day:(g.month<12?0:99)};
-const unlocked=n=>{const g=greekNow(),t=today();return n<t||(n===t&&g.hour>=19)};
+const msToNextGreekMidnight=()=>{const g=greekNow();return ((24-g.hour-1)*3600+(60-g.minute-1)*60+(60-g.second))*1000+5000};
+const unlocked=n=>n<=today();
 // Today's door should never be restored open on load; it must be opened fresh each visit.
 opened=opened.filter(n=>n!==today());
 
@@ -1931,7 +1932,7 @@ let unlockTimer;
 function paint(){const t=today();doors.forEach(b=>{const n=+b.dataset.n;b.classList.toggle("open",isOpen(n));b.classList.toggle("lock",!preview&&!unlocked(n)&&!isOpen(n));b.classList.toggle("today",n===t)});
  $("calSub").innerHTML=preview?'Preview mode: every door is open, including <button type="button" class="secret" aria-label="Turn off preview mode">today</button>.':(t>=1&&t<=25?'Today is door '+t+'. Every door up to <button type="button" class="secret" aria-label="Toggle preview mode">today</button> is waiting for you.':"Each door opens on its date in December.");
  const f=Object.keys(GIFTS).filter(n=>isOpen(+n)).length;$("found").textContent=f?"Gifts found: "+f:"No gifts found yet";
- clearTimeout(unlockTimer);const g=greekNow(); if(g.month===12&&g.day<=25&&g.hour<19)unlockTimer=setTimeout(paint,30000)}
+ clearTimeout(unlockTimer);const g=greekNow(); if(g.month===12&&g.day>=1&&g.day<=24)unlockTimer=setTimeout(paint,msToNextGreekMidnight())}
 const budget=()=>Object.entries(GIFTS).reduce((s,[n,g])=>s+(isOpen(+n)?g.amount:0),0);
 function setLevel(v){$("liq").setAttribute("y",184-168*Math.min(1,v/GOAL));$("money").textContent="€"+Math.round(v)}
 function animMoney(){const to=budget(),from=shown,t0=performance.now();
@@ -1942,7 +1943,7 @@ function openDoor(n,b){
  if(b.classList.contains("open")){b.classList.remove("open");if(isOpen(n)&&!(preview&&GIFTS[n]))setTimeout(()=>b.classList.add("open"),1200);return}
  if(!preview&&!unlocked(n)){
   b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
-  toast("Patience, my love. Door "+n+(n>today()?" opens on December "+n+".":" opens today at 19:00 Greek time."));
+  toast("Patience, my love. Door "+n+" opens on December "+n+" (Greek time).");
   const taps=(lockedTaps[n]=(lockedTaps[n]||0)+1);
   if(taps>10){lockedTaps[n]=0;if(!arthur.classList.contains("in")){primeArthurs();arthurVisit()}}
   return
